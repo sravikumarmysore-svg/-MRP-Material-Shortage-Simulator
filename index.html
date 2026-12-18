@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A browser-based aerospace manufacturing MRP and material shortage simulator.">
+  <title>AeroPlan | MRP & Material Shortage Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">AP</div>
+      <div><strong>AeroPlan</strong><span>MRP & MATERIAL SHORTAGE SIMULATOR</span></div>
+    </div>
+    <div class="top-actions">
+      <span class="sample-pill">DEMO DATA · AEROSPACE</span>
+      <button class="btn btn-outline" id="resetBtn" type="button">Reset demo</button>
+      <button class="btn btn-primary" id="exportBtn" type="button">Export shortage report</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">PRODUCTION PLANNING & CONTROL</p>
+        <h1>MRP & Material Shortage Simulator</h1>
+        <p class="subhead">Translate customer demand into component requirements, net available supply, and clear-to-build decisions.</p>
+      </div>
+      <div class="period-card"><span>Planning horizon</span><strong>FY 2026–27</strong><small>Illustrative planning dataset</small></div>
+    </section>
+
+    <section class="control-panel panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / PLAN INPUTS</p><h2>Demand & planning assumptions</h2></div>
+        <span class="live-label"><i></i> Live calculations</span>
+      </div>
+      <div class="input-grid">
+        <label>Customer demand (finished units)
+          <input id="demandInput" type="number" min="0" step="1" value="120">
+        </label>
+        <label>Planning start date
+          <input id="planDate" type="date" value="2026-12-18">
+        </label>
+        <label>Safety stock policy
+          <select id="safetyPolicy">
+            <option value="include" selected>Include safety stock</option>
+            <option value="exclude">Exclude safety stock</option>
+          </select>
+        </label>
+        <label>Supply inclusion
+          <select id="supplyPolicy">
+            <option value="all" selected>Include open PO + open PR</option>
+            <option value="po">Open PO only</option>
+            <option value="stock">Stock only</option>
+          </select>
+        </label>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-primary" id="calculateBtn" type="button">Calculate MRP</button>
+        <button class="btn btn-outline" id="downloadCsvBtn" type="button">Download CSV template</button>
+        <label class="file-button">Import inventory CSV <input id="inventoryUpload" type="file" accept=".csv,text/csv"></label>
+        <span class="hint">Upload columns: material, description, stock, openPO, openPR, safetyStock, leadTimeDays</span>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="MRP summary">
+      <article class="kpi-card"><span>Gross component demand</span><strong id="grossDemandKpi">—</strong><small>Across all BOM levels</small></article>
+      <article class="kpi-card"><span>Net material shortage</span><strong id="shortageKpi">—</strong><small>After eligible supply</small></article>
+      <article class="kpi-card"><span>Materials short</span><strong id="shortMaterialsKpi">—</strong><small>Unique material codes</small></article>
+      <article class="kpi-card"><span>Clear-to-build</span><strong id="ctbKpi">—</strong><small>Finished units supported now</small></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 / MATERIAL POSITION</p><h2>Material shortage report</h2><p class="section-note">Net requirement = gross requirement + safety stock − usable stock − eligible incoming supply.</p></div>
+        <span class="count-chip" id="materialCount">0 materials</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Material</th><th>Description</th><th class="num">Gross req.</th><th class="num">Stock</th>
+            <th class="num">Open PO</th><th class="num">Open PR</th><th class="num">Safety stock</th>
+            <th class="num">Net shortage</th><th>Lead time</th><th>Status</th>
+          </tr></thead>
+          <tbody id="materialTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="two-column">
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">03 / BUILD FEASIBILITY</p><h2>Clear-to-build analysis</h2></div></div>
+        <div class="ctb-display"><strong id="ctbUnits">—</strong><span>finished units clear to build</span></div>
+        <div class="progress-track"><div id="ctbProgress" class="progress-fill"></div></div>
+        <p id="ctbExplanation" class="section-note"></p>
+        <div class="mini-stats"><div><span>Demand</span><strong id="demandSummary">—</strong></div><div><span>Build gap</span><strong id="buildGap">—</strong></div></div>
+      </section>
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">04 / ACTION PRIORITIES</p><h2>Planner's attention list</h2></div></div>
+        <div id="actionList" class="action-list"></div>
+      </section>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">05 / BOM STRUCTURE</p><h2>Multilevel bill of material</h2><p class="section-note">Finished assembly → sub-assembly → purchased components. Quantities are per parent unit.</p></div></div>
+      <div class="bom-tree" id="bomTree"></div>
+    </section>
+
+    <section class="disclaimer">
+      <strong>Demonstration only:</strong> This simulator uses fictional aerospace-style material codes and sample values. It is not connected to SAP or a live ERP system. Validate BOM effectivity, scrap, alternate materials, reservations, quality blocks, and dated supply before using any real planning decision.
+    </section>
+    <footer>Built as a manufacturing analytics portfolio demonstration · AeroPlan MRP Simulator</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
