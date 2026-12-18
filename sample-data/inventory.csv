@@ -1,0 +1,7 @@
+material,description,stock,openPO,openPR,safetyStock,leadTimeDays
+SFG-200,Machined support sub-assembly,35,20,0,5,12
+SFG-300,Precision bracket sub-assembly,190,0,15,10,18
+RM-101,Aluminium alloy plate 7075-T6,180,100,40,30,21
+RM-102,Aerospace fastener NAS series,360,100,0,50,28
+RM-103,Titanium bar Ti-6Al-4V,80,40,20,25,35
+RM-104,Certified aerospace bushing,500,0,0,60,14

@@ -1,0 +1,7 @@
+parent,child,quantity_per_parent,level
+FG-100,SFG-200,1,1
+FG-100,SFG-300,2,1
+SFG-200,RM-101,2,2
+SFG-200,RM-102,4,2
+SFG-300,RM-103,1,2
+SFG-300,RM-104,3,2
