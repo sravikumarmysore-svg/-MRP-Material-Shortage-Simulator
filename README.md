@@ -6,9 +6,9 @@ A browser-based manufacturing planning demonstration built with HTML, CSS and va
 
 After enabling GitHub Pages, the site will be available at:
 
-`https://YOUR-USERNAME.github.io/MRP-Material-Shortage-Simulator/`
+`https://sravikumarmysore-svg.github.io/MRP-Material-Shortage-Simulator/`
 
-Replace `YOUR-USERNAME` with your GitHub username.
+Replace `sravikumarmysore-svg` with your GitHub username.
 
 ## Features
 
